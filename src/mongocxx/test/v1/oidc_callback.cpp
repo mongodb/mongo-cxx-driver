@@ -34,6 +34,8 @@
 
 #include <mongocxx/private/scoped_bson.hh>
 
+#include <bsoncxx/test/exception_guard.hh>
+
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include <catch2/matchers/catch_matchers_exception.hpp>
@@ -208,6 +210,7 @@ TEST_CASE("OIDC prose tests", "[oidc]") {
         OIDCTestFixture tf(OIDCTestURI().build(), opts, true);
 
         // Spec: "Start 10 threads and run 100 `find` operations in each thread that all succeed."
+        bsoncxx::test::exception_guard_state eguard;
         std::vector<std::thread> threads;
         std::vector<v1::pool::entry> pool_entries;
 
@@ -220,12 +223,16 @@ TEST_CASE("OIDC prose tests", "[oidc]") {
         // Start threads:
         for (auto i = 0u; i < num_threads; i++) {
             auto& client = *pool_entries.at(i);
-            threads.emplace_back([&client]() {
+            threads.emplace_back([&client, &eguard]() {
+                BSONCXX_TEST_EXCEPTION_GUARD_BEGIN(eguard);
+
                 auto const finds_per_thread = 100u;
+                scoped_bson empty;
                 for (auto i = 0u; i < finds_per_thread; i++) {
-                    // Omit CHECK_NOTHROW. Thread-safe assertions requires Catch2 opt-in.
-                    client.database("test").collection("test").find_one(scoped_bson{}.view());
+                    client.database("test").collection("test").find_one(empty.view());
                 }
+
+                BSONCXX_TEST_EXCEPTION_GUARD_END(eguard);
             });
         }
 
@@ -233,6 +240,7 @@ TEST_CASE("OIDC prose tests", "[oidc]") {
         for (auto& thread : threads) {
             thread.join();
         }
+        BSONCXX_TEST_EXCEPTION_GUARD_CHECK(eguard);
 
         // Spec: "Assert that the callback was called 1 time"
         CHECK(callback_call_count == 1u);
