@@ -310,6 +310,31 @@ bool compatible_with_server(bsoncxx::array::element const& requirement) {
         }
     }
 
+    if (auto const csfle = requirement["csfle"]) {
+        bool csfle_required = false;
+
+        if (csfle.type() == bsoncxx::type::k_bool) {
+            csfle_required = csfle.get_bool().value;
+        } else if (csfle.type() == bsoncxx::type::k_document) {
+            // The document form may also specify a minimum libmongocrypt version.
+            csfle_required = true;
+        } else {
+            FAIL("unexpected type for \"csfle\" runOnRequirement: " << to_json(requirement.get_document().value));
+        }
+
+        if (csfle_required) {
+#if defined(MONGOC_ENABLE_CLIENT_SIDE_ENCRYPTION)
+            // CSFLE tests also require the CSE test environment to be configured.
+            if (test_util::client_side_encryption_enabled_or_skip_impl() != test_util::cseeos_result::enable) {
+                return false;
+            }
+#else
+            // libmongoc was not built with client-side encryption support.
+            return false;
+#endif
+        }
+    }
+
     return true;
 }
 
@@ -1389,6 +1414,12 @@ std::map<std::pair<bsoncxx::stdx::string_view, bsoncxx::stdx::string_view>, bson
          "mongocxx::gridfs::bucket does not provide a rename API"},
         {{"gridfs-queriesUseEq", "rename with a file id containing a query operator does not rename any files"},
          "mongocxx::gridfs::bucket does not provide a rename API"},
+        {{"write-concern-errors-gridfs", "file rename reports a writeConcernError"},
+         "mongocxx::gridfs::bucket does not provide a rename API"},
+        {{"write-concern-errors-gridfs", "renameByName reports a writeConcernError"},
+         "mongocxx::gridfs::bucket does not provide a renameByName API"},
+        {{"write-concern-errors-gridfs", "deleteByName reports a writeConcernError"},
+         "mongocxx::gridfs::bucket does not provide a deleteByName API"},
 };
 
 void run_tests(
@@ -1598,6 +1629,15 @@ TEST_CASE("session unified format spec automated tests", "[unified_format_specs]
 
 TEST_CASE("CRUD unified format spec automated tests", "[unified_format_specs]") {
     run_unified_format_tests_in_env_dir("CRUD_UNIFIED_TESTS_PATH");
+}
+
+TEST_CASE("write concern error unified format spec automated tests", "[unified_format_specs]") {
+    std::set<bsoncxx::stdx::string_view> const unsupported_tests = {
+        // mongocxx does not have a mapReduce helper.
+        "mapReduce.json",
+    };
+
+    run_unified_format_tests_in_env_dir("WRITE_CONCERN_ERRORS_TESTS_PATH", unsupported_tests);
 }
 
 TEST_CASE("change streams unified format spec automated tests", "[unified_format_specs]") {
