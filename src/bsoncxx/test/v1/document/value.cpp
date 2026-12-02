@@ -18,7 +18,6 @@
 
 #include <bsoncxx/v1/detail/macros.hpp>
 #include <bsoncxx/v1/document/view.hpp>
-#include <bsoncxx/v1/stdx/optional.hpp>
 #include <bsoncxx/v1/stdx/string_view.hpp>
 #include <bsoncxx/v1/types/view.hpp>
 
@@ -34,6 +33,7 @@
 
 #include <bsoncxx/private/type_traits.hh>
 
+#include <bsoncxx/test/has_deleter.hh>
 #include <bsoncxx/test/system_error.hh>
 
 #include <catch2/catch_test_macros.hpp>
@@ -44,13 +44,7 @@ namespace {
 using bsoncxx::v1::document::value;
 using bsoncxx::v1::document::view;
 
-template <typename Deleter, typename T>
-bsoncxx::v1::stdx::optional<Deleter> get_deleter(T const& v) {
-    if (auto const deleter_ptr = v.get_deleter().template target<Deleter>()) {
-        return *deleter_ptr;
-    }
-    return {};
-}
+using bsoncxx::test::has_deleter;
 
 TEST_CASE("exceptions", "[bsoncxx][v1][document][value]") {
     using code = bsoncxx::v1::document::view::errc;
@@ -91,8 +85,8 @@ TEST_CASE("exceptions", "[bsoncxx][v1][document][value]") {
             CHECK_THROWS_WITH_CODE(expr(0), code::invalid_length);
             CHECK_THROWS_WITH_CODE(expr(sizeof(data) - 1u), code::invalid_length);
 
-            CHECK(get_deleter<value::default_deleter_type>(expr(sizeof(data))).has_value());
-            CHECK(get_deleter<value::default_deleter_type>(expr(sizeof(data) + 1u)).has_value());
+            CHECK(has_deleter<value::default_deleter_type>(expr(sizeof(data))));
+            CHECK(has_deleter<value::default_deleter_type>(expr(sizeof(data) + 1u)));
 
             auto ptr = make_ptr();
             ++ptr[0];
@@ -105,8 +99,8 @@ TEST_CASE("exceptions", "[bsoncxx][v1][document][value]") {
             CHECK_THROWS_WITH_CODE(expr(0), code::invalid_length);
             CHECK_THROWS_WITH_CODE(expr(sizeof(data) - 1u), code::invalid_length);
 
-            CHECK(get_deleter<value::default_deleter_type>(expr(sizeof(data))).has_value());
-            CHECK(get_deleter<value::default_deleter_type>(expr(sizeof(data) + 1u)).has_value());
+            CHECK(has_deleter<value::default_deleter_type>(expr(sizeof(data))));
+            CHECK(has_deleter<value::default_deleter_type>(expr(sizeof(data) + 1u)));
 
             auto ptr = make_ptr();
             ++ptr[0];
@@ -117,7 +111,6 @@ TEST_CASE("exceptions", "[bsoncxx][v1][document][value]") {
 
 TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
     using default_deleter_type = value::default_deleter_type;
-    using noop_deleter_type = value::noop_deleter_type;
 
     bsoncxx::v1::document::view const empty;
 
@@ -132,7 +125,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
         value v{nullptr};
 
         REQUIRE(v.data() == nullptr);
-        REQUIRE(get_deleter<default_deleter_type>(v).has_value());
+        REQUIRE(has_deleter<default_deleter_type>(v));
 
         SECTION("move") {
             auto const move = std::move(v);
@@ -141,17 +134,17 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!v.get_deleter()); // Valid but unspecified state.
 
             CHECK(move.data() == nullptr);
-            CHECK(get_deleter<default_deleter_type>(move).has_value());
+            CHECK(has_deleter<default_deleter_type>(move));
         }
 
         SECTION("copy") {
             auto const copy = v;
 
             CHECK(v.data() == nullptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(copy.data() == nullptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
         }
 
         SECTION("release") {
@@ -161,7 +154,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!v.get_deleter()); // Valid but unspecified state.
 
             CHECK(ptr.get() == nullptr);
-            REQUIRE(get_deleter<default_deleter_type>(ptr).has_value());
+            REQUIRE(has_deleter<default_deleter_type>(ptr));
         }
 
         SECTION("reset with value") {
@@ -170,7 +163,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             v.reset(value{std::move(xdoc_owner)});
 
             CHECK(v.data() == data_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
         }
 
         SECTION("reset with view") {
@@ -180,7 +173,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
 
             CHECK(v.data() != nullptr);
             CHECK(v.data() != data_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(v == view{xdoc});
         }
@@ -190,7 +183,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
         value v;
 
         REQUIRE(v.data() == empty.data());
-        REQUIRE(get_deleter<noop_deleter_type>(v) == noop_deleter);
+        REQUIRE(has_deleter(v, noop_deleter));
 
         SECTION("release") {
             auto const ptr = v.release();
@@ -199,7 +192,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!v.get_deleter()); // Valid but unspecified state.
 
             CHECK(ptr.get() == empty.data());
-            CHECK(get_deleter<noop_deleter_type>(ptr) == noop_deleter);
+            CHECK(has_deleter(ptr, noop_deleter));
         }
 
         SECTION("move") {
@@ -209,17 +202,17 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!v.get_deleter()); // Valid but unspecified state.
 
             CHECK(move.data() == empty.data());
-            CHECK(get_deleter<noop_deleter_type>(move) == noop_deleter);
+            CHECK(has_deleter(move, noop_deleter));
         }
 
         SECTION("copy") {
             auto const copy = v;
 
             CHECK(v.data() == empty.data());
-            CHECK(get_deleter<noop_deleter_type>(v) == noop_deleter);
+            CHECK(has_deleter(v, noop_deleter));
 
             CHECK(copy.data() == empty.data());
-            CHECK(get_deleter<noop_deleter_type>(copy) == noop_deleter);
+            CHECK(has_deleter(copy, noop_deleter));
         }
 
         SECTION("reset with value") {
@@ -228,7 +221,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             v.reset(value{std::move(xdoc_owner)});
 
             CHECK(v.data() == data_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
         }
 
         SECTION("reset with view") {
@@ -237,7 +230,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             v = view{xdoc};
 
             CHECK(v.data() != data_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
         }
     }
 
@@ -247,7 +240,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
         value v{std::move(xdoc_owner)};
 
         REQUIRE(v.data() == owner_ptr);
-        REQUIRE(get_deleter<default_deleter_type>(v).has_value());
+        REQUIRE(has_deleter<default_deleter_type>(v));
 
         SECTION("release") {
             auto const ptr = v.release();
@@ -256,7 +249,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!v.get_deleter()); // Valid but unspecified state.
 
             CHECK(ptr.get() == owner_ptr);
-            CHECK(get_deleter<default_deleter_type>(ptr).has_value());
+            CHECK(has_deleter<default_deleter_type>(ptr));
         }
 
         SECTION("move") {
@@ -266,7 +259,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!v.get_deleter()); // Valid but unspecified state.
 
             CHECK(move.data() == owner_ptr);
-            CHECK(get_deleter<default_deleter_type>(move).has_value());
+            CHECK(has_deleter<default_deleter_type>(move));
 
             v = std::move(move);
 
@@ -274,18 +267,18 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!move.get_deleter()); // Valid but unspecified state.
 
             CHECK(v.data() == owner_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
         }
 
         SECTION("copy") {
             auto const copy = v;
 
             CHECK(v.data() == owner_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(copy.data() != nullptr);
             CHECK(copy.data() != owner_ptr);
-            CHECK(get_deleter<default_deleter_type>(copy).has_value());
+            CHECK(has_deleter<default_deleter_type>(copy));
 
             CHECK(copy == view{xdoc});
 
@@ -294,11 +287,11 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             v = copy;
 
             CHECK(copy.data() == copy_ptr);
-            CHECK(get_deleter<default_deleter_type>(copy).has_value());
+            CHECK(has_deleter<default_deleter_type>(copy));
 
             CHECK(v.data() != nullptr);
             CHECK(v.data() != copy_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(v == copy);
         }
@@ -313,7 +306,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
 
             CHECK(v.data() != owner_ptr);
             CHECK(v.data() == data_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(v == view{xdoc});
         }
@@ -327,7 +320,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
 
             CHECK(v.data() != owner_ptr);
             CHECK(v.data() != data_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(v == view{xdoc});
         }
@@ -343,7 +336,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
         auto const data_ptr = v.data();
 
         REQUIRE(data_ptr == bytes_ptr);
-        REQUIRE(get_deleter<deleter_type>(v).has_value());
+        REQUIRE(has_deleter<deleter_type>(v));
 
         SECTION("release") {
             auto const ptr = v.release();
@@ -352,7 +345,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!v.get_deleter()); // Valid but unspecified state.
 
             CHECK(ptr.get() == data_ptr);
-            CHECK(get_deleter<deleter_type>(ptr).has_value());
+            CHECK(has_deleter<deleter_type>(ptr));
         }
 
         SECTION("move") {
@@ -362,7 +355,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!v.get_deleter()); // Valid but unspecified state.
 
             CHECK(move.data() == data_ptr);
-            CHECK(get_deleter<deleter_type>(move).has_value());
+            CHECK(has_deleter<deleter_type>(move));
 
             v = std::move(move);
 
@@ -370,18 +363,18 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK_NOFAIL(!move.get_deleter()); // Valid but unspecified state.
 
             CHECK(v.data() == data_ptr);
-            CHECK(get_deleter<deleter_type>(v).has_value());
+            CHECK(has_deleter<deleter_type>(v));
         }
 
         SECTION("copy") {
             auto const copy = v;
 
             CHECK(v.data() == data_ptr);
-            CHECK(get_deleter<deleter_type>(v).has_value());
+            CHECK(has_deleter<deleter_type>(v));
 
             CHECK(copy.data() != nullptr);
             CHECK(copy.data() != data_ptr);
-            CHECK(get_deleter<default_deleter_type>(copy).has_value());
+            CHECK(has_deleter<default_deleter_type>(copy));
 
             CHECK(copy == view{bytes});
 
@@ -390,11 +383,11 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             v = copy;
 
             CHECK(copy.data() == copy_ptr);
-            CHECK(get_deleter<default_deleter_type>(copy).has_value());
+            CHECK(has_deleter<default_deleter_type>(copy));
 
             CHECK(v.data() != nullptr);
             CHECK(v.data() != copy_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(v == copy);
         }
@@ -409,7 +402,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
 
             CHECK(v.data() != bytes_ptr);
             CHECK(v.data() == data_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(v == view{bytes});
         }
@@ -423,7 +416,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
 
             CHECK(v.data() != bytes_ptr);
             CHECK(v.data() != data_ptr);
-            CHECK(get_deleter<default_deleter_type>(v).has_value());
+            CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(v == view{xdoc});
         }
