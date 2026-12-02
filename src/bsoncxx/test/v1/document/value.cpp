@@ -144,7 +144,7 @@ TEST_CASE("ownership", "[bsoncxx][v1][document][value]") {
             CHECK(has_deleter<default_deleter_type>(v));
 
             CHECK(copy.data() == nullptr);
-            CHECK(has_deleter<default_deleter_type>(v));
+            CHECK(!copy.get_deleter());
         }
 
         SECTION("release") {

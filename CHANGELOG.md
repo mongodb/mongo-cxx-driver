@@ -29,6 +29,10 @@ Changes prior to 3.9.0 are documented as [release notes on GitHub](https://githu
 
 - Bump the minimum required C Driver version to [2.5.10](https://github.com/mongodb/mongo-c-driver/releases/tag/2.5.10).
 
+### Fixed
+
+- Improve accuracy of API documentation for `v1::document::value` (and `v1::array::value`) copy semantics given an invalid document (or array).
+
 ## 4.6.2
 
 ### Fixed

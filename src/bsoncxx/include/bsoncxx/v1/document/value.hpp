@@ -146,16 +146,14 @@ class value {
     ///
     /// Copy construction.
     ///
-    /// The copied value is allocated using `operator new[]` and the deleter is set to @ref
-    /// default_deleter_type.
+    /// Equivalent to `value{other.view()}`.
     ///
     value(value const& other) : value{other.view()} {}
 
     ///
     /// Copy assignment.
     ///
-    /// The copied value is allocated using `operator new[]` and the deleter is set to @ref
-    /// default_deleter_type.
+    /// Equivalent to `*this = value{other.view()}`.
     ///
     value& operator=(value const& other) {
         *this = value{other.view()};
@@ -254,7 +252,7 @@ class value {
     /// If `view` is equivalent to a default-initialized @ref bsoncxx::v1::document::view, this value is
     /// equivalent to `value()`.
     ///
-    /// If `view` is invalid, this value is equivalent to `value{nullptr}`.
+    /// If `view` is invalid, `data()` returns null and `get_deleter()` returns an empty `std::function`.
     ///
     /// Otherwise, the copied value is allocated using `operator new[]` and the deleter is set to @ref
     /// default_deleter_type.
@@ -358,12 +356,7 @@ class value {
     }
 
     ///
-    /// Replace the underlying BSON bytes with a copy of `v`.
-    ///
-    /// If `v` is invalid, reset to a default-initialized value.
-    ///
-    /// The copied value is allocated using `operator new[]` and the deleter is set to @ref
-    /// default_deleter_type.
+    /// Equivalent to `*this = value{v}`.
     ///
     void reset(v1::document::view v) {
         *this = value{v};
