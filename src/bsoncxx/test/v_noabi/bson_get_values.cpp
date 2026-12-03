@@ -15,13 +15,23 @@
 #include <bsoncxx/v1/document/value.hpp>
 #include <bsoncxx/v1/document/view.hpp>
 
+#include <cstdint>
 #include <utility>
 
+#include <bsoncxx/array/value.hpp>
+#include <bsoncxx/array/view.hpp>
 #include <bsoncxx/builder/basic/array.hpp>
 #include <bsoncxx/builder/basic/document.hpp>
-#include <bsoncxx/builder/basic/sub_array.hpp>
+#include <bsoncxx/document/element.hpp>
+#include <bsoncxx/document/value.hpp>
+#include <bsoncxx/document/view.hpp>
+#include <bsoncxx/json.hpp>
+#include <bsoncxx/stdx/string_view.hpp>
+
+#include <bsoncxx/private/macros.hh>
 
 #include <bsoncxx/test/catch.hh>
+#include <bsoncxx/test/has_deleter.hh>
 
 namespace {
 using namespace bsoncxx;
@@ -447,19 +457,15 @@ TEST_CASE("v1", "[bsoncxx][v_noabi][document][view]") {
     }
 }
 
-template <typename Deleter, typename T>
-bsoncxx::v1::stdx::optional<Deleter> get_deleter(T const& v) {
-    if (auto const deleter_ptr = v.get_deleter().template target<Deleter>()) {
-        return *deleter_ptr;
-    }
-    return {};
-}
-
 TEST_CASE("v1", "[bsoncxx][v_noabi][document][value]") {
     using v1 = v1::document::value;
     using v_noabi = v_noabi::document::value;
+    using bsoncxx::test::has_deleter;
     using bsoncxx::v_noabi::from_v1;
     using bsoncxx::v_noabi::to_v1;
+
+    auto const expected = make_document(kvp("x", 1));
+    bsoncxx::v1::document::view const expected_v1{expected.data()};
 
     auto tmp = bsoncxx::from_json(R"({"x": 1})");
 
@@ -478,25 +484,26 @@ TEST_CASE("v1", "[bsoncxx][v_noabi][document][value]") {
     SECTION("from_v1") {
         auto const size = tmp.size();
         auto ptr = tmp.release();
-        auto const data = ptr.release();
+        auto const data = ptr.get();
         auto const deleter = ptr.get_deleter(); // bson_free_deleter
 
-        SECTION("default") {
-            (void)v_noabi{data, size, deleter}; // Unused.
+        REQUIRE(deleter == bson_free_deleter);
 
+        SECTION("default") {
             bsoncxx::v1::document::view const empty;
 
             v1 from;
 
             CHECK(from.data() == empty.data());
             CHECK(from.size() == empty.size());
-            CHECK(get_deleter<v_noabi::deleter_type>(from) == noop_deleter);
+            CHECK(has_deleter(from, noop_deleter));
 
             SECTION("copy") {
                 v_noabi to = from_v1(from); // noop_deleter -> uint8_t_deleter (copy)
 
                 CHECK(to.data() != empty.data());
                 CHECK(to.size() == empty.size());
+                CHECK(to.view() == bsoncxx::v_noabi::document::view{});
                 CHECK(to.release().get_deleter() == uint8_t_deleter);
             }
 
@@ -505,59 +512,69 @@ TEST_CASE("v1", "[bsoncxx][v_noabi][document][value]") {
 
                 CHECK(from.data() == empty.data());
                 CHECK(from.size() == empty.size());
-                CHECK(get_deleter<v_noabi::deleter_type>(from) == noop_deleter);
+                CHECK(has_deleter(from, noop_deleter));
 
                 CHECK(to.data() != empty.data());
                 CHECK(to.size() == empty.size());
+                CHECK(to.view() == bsoncxx::v_noabi::document::view{});
                 CHECK(to.release().get_deleter() == uint8_t_deleter);
             }
         }
 
         SECTION("copy") {
-            v1 const from{data, deleter};
+            v1 const from{ptr.release(), deleter};
 
             CHECK(from.data() == data);
             CHECK(from.size() == size);
-            CHECK(get_deleter<v_noabi::deleter_type>(from) == bson_free_deleter);
+            CHECK(has_deleter(from, bson_free_deleter));
 
             v_noabi to = from_v1(from); // bson_free_deleter -> uint8_t_deleter (copy)
 
             CHECK(from.data() == data);
             CHECK(from.size() == size);
-            CHECK(get_deleter<v_noabi::deleter_type>(from) == bson_free_deleter);
+            CHECK(has_deleter(from, bson_free_deleter));
 
             CHECK(to.data() != data);
             CHECK(to.size() == size);
+            CHECK(to.view() == expected.view());
             CHECK(to.release().get_deleter() == uint8_t_deleter);
         }
 
         SECTION("move") {
-            v1 from{data, deleter};
+            v1 from{ptr.release(), deleter};
 
             CHECK(from.data() == data);
             CHECK(from.size() == size);
-            CHECK(get_deleter<v_noabi::deleter_type>(from) == bson_free_deleter);
+            CHECK(has_deleter(from, bson_free_deleter));
 
-            v_noabi to = from_v1(std::move(from)); // bson_free_deleter (move)
+            v_noabi to = from_v1(std::move(from));
+            CHECK(to.size() == size);
+            CHECK(to.view() == expected.view());
 
+#if BSONCXX_PRIVATE_NO_RTTI()
+            CHECK(from.data() == data);
+            CHECK(from.size() == size);
+            CHECK(has_deleter(from, bson_free_deleter));
+
+            CHECK(to.data() != data);
+            CHECK(to.release().get_deleter() == uint8_t_deleter);
+#else
             CHECK(from.data() == nullptr);
             CHECK(from.size() == 0u);
-
-            // A moved-from std::function<T> is in "a valid with an unspecified value".
-            CHECK_NOFAIL(get_deleter<v_noabi::deleter_type>(from) == nullptr);
+            CHECK_NOFAIL(!from.get_deleter()); // Valid but unspecified state.
 
             CHECK(to.data() == data);
-            CHECK(to.size() == size);
             CHECK(to.release().get_deleter() == bson_free_deleter);
+#endif
         }
 
-        SECTION("invalid deleter type") {
-            v1 const owner{data, deleter};
+        SECTION("non-function-pointer deleter") {
+            v1 const owner{ptr.release(), deleter};
             v1 from = owner; // bson_free_deleter -> default_deleter_type (copy)
 
             CHECK(from.data() != data);
             CHECK(from.size() == size);
-            CHECK(get_deleter<v1::default_deleter_type>(from).has_value());
+            CHECK(has_deleter<v1::default_deleter_type>(from));
 
             auto const from_data = from.data();
 
@@ -566,10 +583,11 @@ TEST_CASE("v1", "[bsoncxx][v_noabi][document][value]") {
 
                 CHECK(from.data() == from_data);
                 CHECK(from.size() == size);
-                CHECK(get_deleter<v1::default_deleter_type>(from).has_value());
+                CHECK(has_deleter<v1::default_deleter_type>(from));
 
                 CHECK(to.data() != from_data);
                 CHECK(to.size() == size);
+                CHECK(to.view() == expected.view());
                 CHECK(to.release().get_deleter() == uint8_t_deleter);
             }
 
@@ -578,10 +596,11 @@ TEST_CASE("v1", "[bsoncxx][v_noabi][document][value]") {
 
                 CHECK(from.data() == from_data);
                 CHECK(from.size() == size);
-                CHECK(get_deleter<v1::default_deleter_type>(from).has_value());
+                CHECK(has_deleter<v1::default_deleter_type>(from));
 
                 CHECK(to.data() != from_data);
                 CHECK(to.size() == size);
+                CHECK(to.view() == expected.view());
                 CHECK(to.release().get_deleter() == uint8_t_deleter);
             }
         }
@@ -590,41 +609,75 @@ TEST_CASE("v1", "[bsoncxx][v_noabi][document][value]") {
     SECTION("to_v1") {
         auto const size = tmp.size();
         auto ptr = tmp.release();
-        auto const data = ptr.release();
-        auto const deleter = ptr.get_deleter();
+        auto const data = ptr.get();
+        REQUIRE(ptr.get_deleter() == bson_free_deleter);
 
-        v_noabi from{data, size, deleter};
+        v_noabi from{std::move(ptr), size};
 
         SECTION("copy") {
-            CHECK(from.data() == data);
-            CHECK(from.size() == size);
+            SECTION("cast") {
+                CHECK(from.data() == data);
+                CHECK(from.size() == size);
 
-            v1 const to = to_v1(from); // bson_free_deleter -> uint8_t_deleter (copy)
+                v1 const to = static_cast<v1>(from); // bson_free_deleter -> default_deleter_type (copy)
 
-            CHECK(from.data() == data);
-            CHECK(from.size() == size);
-            CHECK(from.release().get_deleter() == bson_free_deleter);
+                CHECK(from.data() == data);
+                CHECK(from.size() == size);
+                CHECK(from.release().get_deleter() == bson_free_deleter);
 
-            CHECK(to.data() != data);
-            CHECK(to.size() == size);
-            CHECK(get_deleter<v_noabi::deleter_type>(to) == uint8_t_deleter);
+                CHECK(to.data() != data);
+                CHECK(to.size() == size);
+                CHECK(to.view() == expected_v1);
+                CHECK(has_deleter<v1::default_deleter_type>(to));
+            }
+
+            SECTION("function") {
+                CHECK(from.data() == data);
+                CHECK(from.size() == size);
+
+                v1 const to = to_v1(from); // bson_free_deleter -> uint8_t_deleter (copy)
+
+                CHECK(from.data() == data);
+                CHECK(from.size() == size);
+                CHECK(from.release().get_deleter() == bson_free_deleter);
+
+                CHECK(to.data() != data);
+                CHECK(to.size() == size);
+                CHECK(to.view() == expected_v1);
+                CHECK(has_deleter(to, uint8_t_deleter));
+            }
         }
 
         SECTION("move") {
-            CHECK(from.data() == data);
-            CHECK(from.size() == size);
+            SECTION("cast") {
+                CHECK(from.data() == data);
+                CHECK(from.size() == size);
 
-            v1 const to = to_v1(std::move(from)); // bson_free_deleter (move)
+                v1 const to = static_cast<v1>(std::move(from)); // bson_free_deleter (move)
 
-            CHECK(from.data() == nullptr);
-            CHECK(from.size() == size);
+                CHECK(from.data() == nullptr);
+                CHECK(from.size() == 0u);
 
-            // A moved-from std::function<T> is in "a valid with an unspecified value".
-            CHECK_NOFAIL(from.release().get_deleter() == nullptr);
+                CHECK(to.data() == data);
+                CHECK(to.size() == size);
+                CHECK(to.view() == expected_v1);
+                CHECK(has_deleter(to, bson_free_deleter));
+            }
 
-            CHECK(to.data() == data);
-            CHECK(to.size() == size);
-            CHECK(get_deleter<v_noabi::deleter_type>(to) == bson_free_deleter);
+            SECTION("function") {
+                CHECK(from.data() == data);
+                CHECK(from.size() == size);
+
+                v1 const to = to_v1(std::move(from)); // bson_free_deleter (move)
+
+                CHECK(from.data() == nullptr);
+                CHECK(from.size() == size);
+
+                CHECK(to.data() == data);
+                CHECK(to.size() == size);
+                CHECK(to.view() == expected_v1);
+                CHECK(has_deleter(to, bson_free_deleter));
+            }
         }
     }
 }
