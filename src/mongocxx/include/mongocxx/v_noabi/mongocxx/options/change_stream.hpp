@@ -377,6 +377,23 @@ class change_stream {
         return _start_at_operation_time;
     }
 
+    ///
+    /// Appends the top-level fields of a custom document verbatim to the watch options, so fields
+    /// not otherwise supported by this options type are forwarded to the
+    /// server as part of the aggregate command body.
+    ///
+    change_stream& custom_options(bsoncxx::v_noabi::document::view_or_value custom_options) {
+        _custom_options = std::move(custom_options);
+        return *this;
+    }
+
+    ///
+    /// The current custom setting.
+    ///
+    bsoncxx::stdx::optional<bsoncxx::v_noabi::document::view_or_value> const& custom_options() const {
+        return _custom_options;
+    }
+
     class internal;
 
    private:
@@ -389,6 +406,7 @@ class change_stream {
     bsoncxx::v_noabi::stdx::optional<bsoncxx::v_noabi::document::view_or_value> _start_after;
     bsoncxx::v_noabi::stdx::optional<std::chrono::milliseconds> _max_await_time;
     bsoncxx::v_noabi::stdx::optional<bsoncxx::v_noabi::types::b_timestamp> _start_at_operation_time;
+    bsoncxx::v_noabi::stdx::optional<bsoncxx::v_noabi::document::view_or_value> _custom_options;
 };
 
 } // namespace options

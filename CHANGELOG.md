@@ -11,6 +11,11 @@ Changes prior to 3.9.0 are documented as [release notes on GitHub](https://githu
 
 ### Added
 
+- `mongocxx::v_noabi::options::change_stream::custom_options()`, appending top-level fields of a
+  user-provided document verbatim to the watch options, which are forwarded to the server as part
+  of the aggregate command body. This permits opting in to server features not yet modeled by the
+  options type.
+
 - Structured logging support (v1) wrapping libmongoc's per-client/per-pool structured
   logging (`mongoc-structured-log.h`):
   - `mongocxx::structured_log_level` and `mongocxx::structured_log_component`

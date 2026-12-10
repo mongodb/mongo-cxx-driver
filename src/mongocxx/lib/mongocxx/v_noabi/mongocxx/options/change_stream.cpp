@@ -23,6 +23,7 @@
 #include <utility>
 
 #include <bsoncxx/builder/basic/document.hpp>
+#include <bsoncxx/builder/basic/helpers.hpp>
 #include <bsoncxx/builder/basic/kvp.hpp>
 #include <bsoncxx/document/value.hpp>
 #include <bsoncxx/stdx/optional.hpp>
@@ -104,6 +105,10 @@ bsoncxx::v_noabi::document::value change_stream::internal::to_document(change_st
         }
 
         out.append(builder::kvp("maxAwaitTimeMS", static_cast<std::int64_t>(count)));
+    }
+
+    if (auto const& opt = self._custom_options) {
+        out.append(builder::concatenate(opt->view()));
     }
 
     return out.extract();

@@ -24,6 +24,8 @@
 #include <cstdint>
 #include <string>
 
+#include <bsoncxx/builder/basic/document.hpp>
+#include <bsoncxx/builder/basic/kvp.hpp>
 #include <bsoncxx/document/view.hpp>
 #include <bsoncxx/document/view_or_value.hpp>
 #include <bsoncxx/types.hpp>
@@ -36,6 +38,23 @@
 #include <catch2/generators/catch_generators.hpp>
 
 namespace mongocxx {
+
+TEST_CASE("custom_options", "[mongocxx][v_noabi][options][change_streams]") {
+    using bsoncxx::builder::basic::kvp;
+    using bsoncxx::builder::basic::make_document;
+    using v_noabi = v_noabi::options::change_stream;
+
+    v_noabi opts;
+
+    CHECK_FALSE(opts.custom_options().has_value());
+
+    auto const custom = make_document(
+        kvp("querySettings", make_document(kvp("queryKnobs", make_document(kvp("operationResponseMaxMS", 240000))))));
+    opts.custom_options(custom.view());
+
+    CHECK(opts.custom_options().has_value());
+    CHECK(opts.custom_options()->view() == custom.view());
+}
 
 TEST_CASE("v1", "[mongocxx][v_noabi][options][change_streams]") {
     using bsoncxx::v_noabi::from_v1;
