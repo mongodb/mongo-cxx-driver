@@ -3458,25 +3458,12 @@ TEST_CASE("27. String Explicit Encryption", "[client_side_encryption]") {
         test_util::add_test_server_api(),
     };
 
-    if (!test_util::server_version_is_at_least("8.2")) {
-        SKIP("MongoDB server 8.2 or newer required");
+    if (!test_util::server_version_is_at_least("9.0")) {
+        SKIP("MongoDB server 9.0 or newer required for the prefix, suffix, and substring query types");
     }
 
     if (test_util::get_topology() == "single") {
         SKIP("must not run against a standalone server");
-    }
-
-    // Run every case twice: once with the GA query types ("prefix", "suffix", "substring"), and once
-    // with the deprecated "*Preview" query types. Server 8.2 supports only the latter; server 9.0
-    // removed them and supports only the former.
-    auto const use_preview = GENERATE(false, true);
-
-    if (use_preview && test_util::server_version_is_at_least("9.0")) {
-        SKIP("MongoDB server 9.0 and newer does not support the *Preview query types");
-    }
-
-    if (!use_preview && !test_util::server_version_is_at_least("9.0")) {
-        SKIP("MongoDB server 9.0 or newer required for the prefix, suffix, and substring query types");
     }
 
     // Load the file key1-document.json as key1Document.
@@ -3496,12 +3483,12 @@ TEST_CASE("27. String Explicit Encryption", "[client_side_encryption]") {
 
     using query_type = options::encrypt::encryption_query_type;
 
-    auto const prefix_query_type = use_preview ? query_type::k_prefixPreview : query_type::k_prefix;
-    auto const suffix_query_type = use_preview ? query_type::k_suffixPreview : query_type::k_suffix;
-    auto const substring_query_type = use_preview ? query_type::k_substringPreview : query_type::k_substring;
+    auto const prefix_query_type = query_type::k_prefix;
+    auto const suffix_query_type = query_type::k_suffix;
+    auto const substring_query_type = query_type::k_substring;
 
-    std::string const prefix_suffix_name = use_preview ? "prefix-suffix-preview" : "prefix-suffix";
-    std::string const substring_name = use_preview ? "substring-preview" : "substring";
+    std::string const prefix_suffix_name = "prefix-suffix";
+    std::string const substring_name = "substring";
     std::string const prefix_suffix_path = "/explicit-encryption/encryptedFields-" + prefix_suffix_name + ".json";
     std::string const substring_path = "/explicit-encryption/encryptedFields-" + substring_name + ".json";
 
@@ -3557,14 +3544,9 @@ TEST_CASE("27. String Explicit Encryption", "[client_side_encryption]") {
         test_util::add_test_server_api(auto_encrypted_client_opts),
     };
 
-    // The case-insensitive and diacritic-insensitive collections are only defined with the GA query
-    // types, so cases 8-11 do not have a "*Preview" equivalent.
-    if (!use_preview) {
-        _drop_and_create_collection(
-            "db", "prefix-suffix-ci-di", "/explicit-encryption/encryptedFields-prefix-suffix-ci-di.json");
-        _drop_and_create_collection(
-            "db", "substring-ci-di", "/explicit-encryption/encryptedFields-substring-ci-di.json");
-    }
+    _drop_and_create_collection(
+        "db", "prefix-suffix-ci-di", "/explicit-encryption/encryptedFields-prefix-suffix-ci-di.json");
+    _drop_and_create_collection("db", "substring-ci-di", "/explicit-encryption/encryptedFields-substring-ci-di.json");
 
     SECTION("Case 1: can find a document by prefix") {
         auto const encrypt_opts = default_encrypt_opts()
@@ -3676,10 +3658,6 @@ TEST_CASE("27. String Explicit Encryption", "[client_side_encryption]") {
     }
 
     SECTION("Case 8: can find an auto-encrypted case-insensitively indexed document by prefix and suffix") {
-        if (use_preview) {
-            SKIP("the case-insensitive and diacritic-insensitive collections use the GA query types");
-        }
-
         auto_encrypted_client["db"]["prefix-suffix-ci-di"].insert_one(
             make_document(kvp("encryptedText", "BingQiLin")), insert_opts_majority);
 
@@ -3721,10 +3699,6 @@ TEST_CASE("27. String Explicit Encryption", "[client_side_encryption]") {
 #define A_UMLAUT "\xC3\xA4"
 
     SECTION("Case 9: can find an auto-encrypted diacritic-insensitively indexed document by prefix and suffix") {
-        if (use_preview) {
-            SKIP("the case-insensitive and diacritic-insensitive collections use the GA query types");
-        }
-
         auto_encrypted_client["db"]["prefix-suffix-ci-di"].insert_one(
             make_document(kvp("encryptedText", "caf" E_ACCENT "barb" A_UMLAUT "z")), insert_opts_majority);
 
@@ -3763,10 +3737,6 @@ TEST_CASE("27. String Explicit Encryption", "[client_side_encryption]") {
     }
 
     SECTION("Case 10: can find an auto-encrypted case-insensitively indexed document by substring") {
-        if (use_preview) {
-            SKIP("the case-insensitive and diacritic-insensitive collections use the GA query types");
-        }
-
         auto_encrypted_client["db"]["substring-ci-di"].insert_one(
             make_document(kvp("encryptedText", "FooBarBaz")), insert_opts_majority);
 
@@ -3786,10 +3756,6 @@ TEST_CASE("27. String Explicit Encryption", "[client_side_encryption]") {
     }
 
     SECTION("Case 11: can find an auto-encrypted diacritic-insensitively indexed document by substring") {
-        if (use_preview) {
-            SKIP("the case-insensitive and diacritic-insensitive collections use the GA query types");
-        }
-
         auto_encrypted_client["db"]["substring-ci-di"].insert_one(
             make_document(kvp("encryptedText", "foocaf" E_ACCENT "baz")), insert_opts_majority);
 

@@ -1,16 +1,16 @@
 {
   "components": [
     {
-      "bom-ref": "pkg:github/mongodb/mongo-c-driver@2.5.10",
+      "bom-ref": "pkg:github/mongodb/mongo-c-driver@2.6.1",
       "copyright": "Copyright 2009-present MongoDB, Inc.",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://github.com/mongodb/mongo-c-driver/archive/2.5.10.tar.gz"
+          "url": "https://github.com/mongodb/mongo-c-driver/archive/2.6.1.tar.gz"
         },
         {
           "type": "website",
-          "url": "https://github.com/mongodb/mongo-c-driver/tree/2.5.10"
+          "url": "https://github.com/mongodb/mongo-c-driver/tree/2.6.1"
         }
       ],
       "group": "mongodb",
@@ -22,14 +22,14 @@
         }
       ],
       "name": "mongo-c-driver",
-      "purl": "pkg:github/mongodb/mongo-c-driver@2.5.10",
+      "purl": "pkg:github/mongodb/mongo-c-driver@2.6.1",
       "type": "library",
-      "version": "2.5.10"
+      "version": "2.6.1"
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mongodb/mongo-c-driver@2.5.10"
+      "ref": "pkg:github/mongodb/mongo-c-driver@2.6.1"
     }
   ],
   "metadata": {

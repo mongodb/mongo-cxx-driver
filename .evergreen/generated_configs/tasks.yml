@@ -2147,9 +2147,9 @@ tasks:
     commands:
       - func: setup
       - func: docker-image-build
-  - name: integration-macos-15-amd64-debug-shared-cxx11-4.2-replica
+  - name: integration-macos-15-amd64-debug-shared-cxx11-4.4-replica
     run_on: macos-15-amd64
-    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, "4.2", replica]
+    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, "4.4", replica]
     exec_timeout_secs: 7200
     commands:
       - command: expansions.update
@@ -2160,7 +2160,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -2174,9 +2174,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: replica
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-macos-15-amd64-debug-shared-cxx11-4.2-sharded
+  - name: integration-macos-15-amd64-debug-shared-cxx11-4.4-sharded
     run_on: macos-15-amd64
-    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, "4.2", sharded]
+    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, "4.4", sharded]
     exec_timeout_secs: 7200
     commands:
       - command: expansions.update
@@ -2187,7 +2187,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -2201,9 +2201,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: sharded
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-macos-15-amd64-debug-shared-cxx11-4.2-single
+  - name: integration-macos-15-amd64-debug-shared-cxx11-4.4-single
     run_on: macos-15-amd64
-    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, "4.2", single]
+    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, "4.4", single]
     exec_timeout_secs: 7200
     commands:
       - command: expansions.update
@@ -2213,7 +2213,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -2387,9 +2387,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-macos-15-amd64-debug-shared-cxx11-csfle-4.2-replica
+  - name: integration-macos-15-amd64-debug-shared-cxx11-csfle-4.4-replica
     run_on: macos-15-amd64
-    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, csfle, "4.2", replica]
+    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, csfle, "4.4", replica]
     exec_timeout_secs: 7200
     commands:
       - command: expansions.update
@@ -2400,7 +2400,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -2415,9 +2415,9 @@ tasks:
           REQUIRED_CXX_STANDARD: 11
           TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
-  - name: integration-macos-15-amd64-debug-shared-cxx11-csfle-4.2-sharded
+  - name: integration-macos-15-amd64-debug-shared-cxx11-csfle-4.4-sharded
     run_on: macos-15-amd64
-    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, csfle, "4.2", sharded]
+    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, csfle, "4.4", sharded]
     exec_timeout_secs: 7200
     commands:
       - command: expansions.update
@@ -2428,7 +2428,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -2443,9 +2443,9 @@ tasks:
           REQUIRED_CXX_STANDARD: 11
           TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
-  - name: integration-macos-15-amd64-debug-shared-cxx11-csfle-4.2-single
+  - name: integration-macos-15-amd64-debug-shared-cxx11-csfle-4.4-single
     run_on: macos-15-amd64
-    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, csfle, "4.2", single]
+    tags: [integration, macos-15-amd64, macos, debug, shared, cxx11, csfle, "4.4", single]
     exec_timeout_secs: 7200
     commands:
       - command: expansions.update
@@ -2455,7 +2455,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -9519,83 +9519,6 @@ tasks:
           TEST_WITH_CSFLE: "ON"
           use_mongocryptd: true
       - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx11-4.2-replica
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx11, "4.2", replica]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: replica_set
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: replica
-          REQUIRED_CXX_STANDARD: 11
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx11-4.2-sharded
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx11, "4.2", sharded]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: sharded
-          REQUIRED_CXX_STANDARD: 11
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx11-4.2-single
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx11, "4.2", single]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: single
-          REQUIRED_CXX_STANDARD: 11
-      - func: csfle-teardown
   - name: integration-rhel80-debug-shared-cxx11-4.4-replica
     run_on: rhel80-large
     tags: [integration, rhel80, linux, debug, shared, cxx11, "4.4", replica]
@@ -10057,86 +9980,6 @@ tasks:
         vars:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 11
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx11-csfle-4.2-replica
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx11, csfle, "4.2", replica]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: replica_set
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: replica
-          REQUIRED_CXX_STANDARD: 11
-          TEST_WITH_CSFLE: "ON"
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx11-csfle-4.2-sharded
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx11, csfle, "4.2", sharded]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: sharded
-          REQUIRED_CXX_STANDARD: 11
-          TEST_WITH_CSFLE: "ON"
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx11-csfle-4.2-single
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx11, csfle, "4.2", single]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: single
-          REQUIRED_CXX_STANDARD: 11
-          TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
   - name: integration-rhel80-debug-shared-cxx11-csfle-4.4-replica
     run_on: rhel80-large
@@ -10960,83 +10803,6 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx17-4.2-replica
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx17, "4.2", replica]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: replica_set
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: replica
-          REQUIRED_CXX_STANDARD: 17
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx17-4.2-sharded
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx17, "4.2", sharded]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: sharded
-          REQUIRED_CXX_STANDARD: 17
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx17-4.2-single
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx17, "4.2", single]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: single
-          REQUIRED_CXX_STANDARD: 17
-      - func: csfle-teardown
   - name: integration-rhel80-debug-shared-cxx17-4.4-replica
     run_on: rhel80-large
     tags: [integration, rhel80, linux, debug, shared, cxx17, "4.4", replica]
@@ -11498,86 +11264,6 @@ tasks:
         vars:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 17
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx17-csfle-4.2-replica
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx17, csfle, "4.2", replica]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: replica_set
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: replica
-          REQUIRED_CXX_STANDARD: 17
-          TEST_WITH_CSFLE: "ON"
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx17-csfle-4.2-sharded
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx17, csfle, "4.2", sharded]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: sharded
-          REQUIRED_CXX_STANDARD: 17
-          TEST_WITH_CSFLE: "ON"
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-shared-cxx17-csfle-4.2-single
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, shared, cxx17, csfle, "4.2", single]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: single
-          REQUIRED_CXX_STANDARD: 17
-          TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
   - name: integration-rhel80-debug-shared-cxx17-csfle-4.4-replica
     run_on: rhel80-large
@@ -12373,89 +12059,6 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 17
       - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx11-4.2-replica
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx11, "4.2", replica]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: replica_set
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: replica
-          REQUIRED_CXX_STANDARD: 11
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx11-4.2-sharded
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx11, "4.2", sharded]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: sharded
-          REQUIRED_CXX_STANDARD: 11
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx11-4.2-single
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx11, "4.2", single]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: single
-          REQUIRED_CXX_STANDARD: 11
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
   - name: integration-rhel80-debug-static-cxx11-4.4-replica
     run_on: rhel80-large
     tags: [integration, rhel80, linux, debug, static, cxx11, "4.4", replica]
@@ -12952,92 +12555,6 @@ tasks:
         vars:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 11
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx11-csfle-4.2-replica
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx11, csfle, "4.2", replica]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: replica_set
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: replica
-          REQUIRED_CXX_STANDARD: 11
-          TEST_WITH_CSFLE: "ON"
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx11-csfle-4.2-sharded
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx11, csfle, "4.2", sharded]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: sharded
-          REQUIRED_CXX_STANDARD: 11
-          TEST_WITH_CSFLE: "ON"
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx11-csfle-4.2-single
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx11, csfle, "4.2", single]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 11
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: single
-          REQUIRED_CXX_STANDARD: 11
-          TEST_WITH_CSFLE: "ON"
           USE_STATIC_LIBS: 1
       - func: csfle-teardown
   - name: integration-rhel80-debug-static-cxx11-csfle-4.4-replica
@@ -13894,89 +13411,6 @@ tasks:
           REQUIRED_CXX_STANDARD: 11
           USE_STATIC_LIBS: 1
       - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx17-4.2-replica
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx17, "4.2", replica]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: replica_set
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: replica
-          REQUIRED_CXX_STANDARD: 17
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx17-4.2-sharded
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx17, "4.2", sharded]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: sharded
-          REQUIRED_CXX_STANDARD: 17
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx17-4.2-single
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx17, "4.2", single]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: single
-          REQUIRED_CXX_STANDARD: 17
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
   - name: integration-rhel80-debug-static-cxx17-4.4-replica
     run_on: rhel80-large
     tags: [integration, rhel80, linux, debug, static, cxx17, "4.4", replica]
@@ -14473,92 +13907,6 @@ tasks:
         vars:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 17
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx17-csfle-4.2-replica
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx17, csfle, "4.2", replica]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: replica_set
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: replica
-          REQUIRED_CXX_STANDARD: 17
-          TEST_WITH_CSFLE: "ON"
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx17-csfle-4.2-sharded
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx17, csfle, "4.2", sharded]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: sharded
-          REQUIRED_CXX_STANDARD: 17
-          TEST_WITH_CSFLE: "ON"
-          USE_STATIC_LIBS: 1
-      - func: csfle-teardown
-  - name: integration-rhel80-debug-static-cxx17-csfle-4.2-single
-    run_on: rhel80-large
-    tags: [integration, rhel80, linux, debug, static, cxx17, csfle, "4.2", single]
-    commands:
-      - command: expansions.update
-        params:
-          updates:
-            - { key: build_type, value: Debug }
-      - func: setup
-      - func: start_mongod
-        vars:
-          mongodb_version: "4.2"
-      - func: install_c_driver
-      - func: compile
-        vars:
-          ENABLE_TESTS: "ON"
-          REQUIRED_CXX_STANDARD: 17
-          RUN_DISTCHECK: 1
-          USE_STATIC_LIBS: 1
-      - func: fetch-det
-      - func: csfle-setup
-      - func: test
-        vars:
-          MONGOCXX_TEST_TOPOLOGY: single
-          REQUIRED_CXX_STANDARD: 17
-          TEST_WITH_CSFLE: "ON"
           USE_STATIC_LIBS: 1
       - func: csfle-teardown
   - name: integration-rhel80-debug-static-cxx17-csfle-4.4-replica
@@ -15415,9 +14763,9 @@ tasks:
           REQUIRED_CXX_STANDARD: 17
           USE_STATIC_LIBS: 1
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-4.2-replica
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-4.4-replica
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, "4.2", replica]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, "4.4", replica]
     commands:
       - command: expansions.update
         params:
@@ -15429,7 +14777,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15443,9 +14791,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: replica
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-4.2-sharded
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-4.4-sharded
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, "4.2", sharded]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, "4.4", sharded]
     commands:
       - command: expansions.update
         params:
@@ -15457,7 +14805,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15471,9 +14819,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: sharded
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-4.2-single
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-4.4-single
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, "4.2", single]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, "4.4", single]
     commands:
       - command: expansions.update
         params:
@@ -15484,7 +14832,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15498,9 +14846,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-csfle-4.2-replica
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-csfle-4.4-replica
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, csfle, "4.2", replica]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, csfle, "4.4", replica]
     commands:
       - command: expansions.update
         params:
@@ -15512,7 +14860,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15527,9 +14875,9 @@ tasks:
           REQUIRED_CXX_STANDARD: 11
           TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-csfle-4.2-sharded
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-csfle-4.4-sharded
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, csfle, "4.2", sharded]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, csfle, "4.4", sharded]
     commands:
       - command: expansions.update
         params:
@@ -15541,7 +14889,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15556,9 +14904,9 @@ tasks:
           REQUIRED_CXX_STANDARD: 11
           TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-csfle-4.2-single
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx11-csfle-4.4-single
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, csfle, "4.2", single]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx11, csfle, "4.4", single]
     commands:
       - command: expansions.update
         params:
@@ -15569,7 +14917,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15584,9 +14932,9 @@ tasks:
           REQUIRED_CXX_STANDARD: 11
           TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-4.2-replica
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-4.4-replica
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, "4.2", replica]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, "4.4", replica]
     commands:
       - command: expansions.update
         params:
@@ -15598,7 +14946,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15612,9 +14960,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: replica
           REQUIRED_CXX_STANDARD: 17
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-4.2-sharded
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-4.4-sharded
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, "4.2", sharded]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, "4.4", sharded]
     commands:
       - command: expansions.update
         params:
@@ -15626,7 +14974,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15640,9 +14988,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: sharded
           REQUIRED_CXX_STANDARD: 17
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-4.2-single
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-4.4-single
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, "4.2", single]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, "4.4", single]
     commands:
       - command: expansions.update
         params:
@@ -15653,7 +15001,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15667,9 +15015,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 17
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-csfle-4.2-replica
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-csfle-4.4-replica
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, csfle, "4.2", replica]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, csfle, "4.4", replica]
     commands:
       - command: expansions.update
         params:
@@ -15681,7 +15029,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15696,9 +15044,9 @@ tasks:
           REQUIRED_CXX_STANDARD: 17
           TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-csfle-4.2-sharded
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-csfle-4.4-sharded
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, csfle, "4.2", sharded]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, csfle, "4.4", sharded]
     commands:
       - command: expansions.update
         params:
@@ -15710,7 +15058,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15725,9 +15073,9 @@ tasks:
           REQUIRED_CXX_STANDARD: 17
           TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
-  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-csfle-4.2-single
+  - name: integration-windows-2019-vs2022-x64-debug-shared-cxx17-csfle-4.4-single
     run_on: windows-vsCurrent-large
-    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, csfle, "4.2", single]
+    tags: [integration, windows-vsCurrent, windows, debug, shared, cxx17, csfle, "4.4", single]
     commands:
       - command: expansions.update
         params:
@@ -15738,7 +15086,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15753,9 +15101,9 @@ tasks:
           REQUIRED_CXX_STANDARD: 17
           TEST_WITH_CSFLE: "ON"
       - func: csfle-teardown
-  - name: integration-windows-2022-latest-gcc-debug-shared-cxx11-4.2-replica
+  - name: integration-windows-2022-latest-gcc-debug-shared-cxx11-4.4-replica
     run_on: windows-2022-latest-large
-    tags: [integration, windows-2022-latest, windows, debug, shared, cxx11, "4.2", replica]
+    tags: [integration, windows-2022-latest, windows, debug, shared, cxx11, "4.4", replica]
     commands:
       - command: expansions.update
         params:
@@ -15767,7 +15115,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15781,9 +15129,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: replica
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-windows-2022-latest-gcc-debug-shared-cxx11-4.2-sharded
+  - name: integration-windows-2022-latest-gcc-debug-shared-cxx11-4.4-sharded
     run_on: windows-2022-latest-large
-    tags: [integration, windows-2022-latest, windows, debug, shared, cxx11, "4.2", sharded]
+    tags: [integration, windows-2022-latest, windows, debug, shared, cxx11, "4.4", sharded]
     commands:
       - command: expansions.update
         params:
@@ -15795,7 +15143,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -15809,9 +15157,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: sharded
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-windows-2022-latest-gcc-debug-shared-cxx11-4.2-single
+  - name: integration-windows-2022-latest-gcc-debug-shared-cxx11-4.4-single
     run_on: windows-2022-latest-large
-    tags: [integration, windows-2022-latest, windows, debug, shared, cxx11, "4.2", single]
+    tags: [integration, windows-2022-latest, windows, debug, shared, cxx11, "4.4", single]
     commands:
       - command: expansions.update
         params:
@@ -15822,7 +15170,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -16002,9 +15350,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: single
           REQUIRED_CXX_STANDARD: 11
       - func: csfle-teardown
-  - name: integration-windows-2022-latest-gcc-debug-shared-cxx17-4.2-replica
+  - name: integration-windows-2022-latest-gcc-debug-shared-cxx17-4.4-replica
     run_on: windows-2022-latest-large
-    tags: [integration, windows-2022-latest, windows, debug, shared, cxx17, "4.2", replica]
+    tags: [integration, windows-2022-latest, windows, debug, shared, cxx17, "4.4", replica]
     commands:
       - command: expansions.update
         params:
@@ -16016,7 +15364,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -16030,9 +15378,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: replica
           REQUIRED_CXX_STANDARD: 17
       - func: csfle-teardown
-  - name: integration-windows-2022-latest-gcc-debug-shared-cxx17-4.2-sharded
+  - name: integration-windows-2022-latest-gcc-debug-shared-cxx17-4.4-sharded
     run_on: windows-2022-latest-large
-    tags: [integration, windows-2022-latest, windows, debug, shared, cxx17, "4.2", sharded]
+    tags: [integration, windows-2022-latest, windows, debug, shared, cxx17, "4.4", sharded]
     commands:
       - command: expansions.update
         params:
@@ -16044,7 +15392,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -16058,9 +15406,9 @@ tasks:
           MONGOCXX_TEST_TOPOLOGY: sharded
           REQUIRED_CXX_STANDARD: 17
       - func: csfle-teardown
-  - name: integration-windows-2022-latest-gcc-debug-shared-cxx17-4.2-single
+  - name: integration-windows-2022-latest-gcc-debug-shared-cxx17-4.4-single
     run_on: windows-2022-latest-large
-    tags: [integration, windows-2022-latest, windows, debug, shared, cxx17, "4.2", single]
+    tags: [integration, windows-2022-latest, windows, debug, shared, cxx17, "4.4", single]
     commands:
       - command: expansions.update
         params:
@@ -16071,7 +15419,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -17037,9 +16385,9 @@ tasks:
     commands:
       - func: setup
       - func: build-package-rpm
-  - name: sanitizers-asan-rhel80-clang-static-4.2-replica
+  - name: sanitizers-asan-rhel80-clang-static-4.4-replica
     run_on: rhel80-large
-    tags: [sanitizers, asan, rhel80, clang, static, "4.2", replica]
+    tags: [sanitizers, asan, rhel80, clang, static, "4.4", replica]
     commands:
       - command: expansions.update
         params:
@@ -17052,7 +16400,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -17069,9 +16417,9 @@ tasks:
           example_projects_cxxflags: -fsanitize=address -fno-omit-frame-pointer
           example_projects_ldflags: -fsanitize=address
       - func: csfle-teardown
-  - name: sanitizers-asan-rhel80-clang-static-4.2-sharded
+  - name: sanitizers-asan-rhel80-clang-static-4.4-sharded
     run_on: rhel80-large
-    tags: [sanitizers, asan, rhel80, clang, static, "4.2", sharded]
+    tags: [sanitizers, asan, rhel80, clang, static, "4.4", sharded]
     commands:
       - command: expansions.update
         params:
@@ -17084,7 +16432,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -17101,9 +16449,9 @@ tasks:
           example_projects_cxxflags: -fsanitize=address -fno-omit-frame-pointer
           example_projects_ldflags: -fsanitize=address
       - func: csfle-teardown
-  - name: sanitizers-asan-rhel80-clang-static-4.2-single
+  - name: sanitizers-asan-rhel80-clang-static-4.4-single
     run_on: rhel80-large
-    tags: [sanitizers, asan, rhel80, clang, static, "4.2", single]
+    tags: [sanitizers, asan, rhel80, clang, static, "4.4", single]
     commands:
       - command: expansions.update
         params:
@@ -17115,7 +16463,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -17322,9 +16670,9 @@ tasks:
           example_projects_cxxflags: -fsanitize=address -fno-omit-frame-pointer
           example_projects_ldflags: -fsanitize=address
       - func: csfle-teardown
-  - name: sanitizers-ubsan-rhel80-clang-static-4.2-replica
+  - name: sanitizers-ubsan-rhel80-clang-static-4.4-replica
     run_on: rhel80-large
-    tags: [sanitizers, ubsan, rhel80, clang, static, "4.2", replica]
+    tags: [sanitizers, ubsan, rhel80, clang, static, "4.4", replica]
     commands:
       - command: expansions.update
         params:
@@ -17337,7 +16685,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -17354,9 +16702,9 @@ tasks:
           example_projects_cxxflags: -fsanitize=undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer
           example_projects_ldflags: -fsanitize=undefined -fno-sanitize-recover=undefined -static-libsan
       - func: csfle-teardown
-  - name: sanitizers-ubsan-rhel80-clang-static-4.2-sharded
+  - name: sanitizers-ubsan-rhel80-clang-static-4.4-sharded
     run_on: rhel80-large
-    tags: [sanitizers, ubsan, rhel80, clang, static, "4.2", sharded]
+    tags: [sanitizers, ubsan, rhel80, clang, static, "4.4", sharded]
     commands:
       - command: expansions.update
         params:
@@ -17369,7 +16717,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -17386,9 +16734,9 @@ tasks:
           example_projects_cxxflags: -fsanitize=undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer
           example_projects_ldflags: -fsanitize=undefined -fno-sanitize-recover=undefined -static-libsan
       - func: csfle-teardown
-  - name: sanitizers-ubsan-rhel80-clang-static-4.2-single
+  - name: sanitizers-ubsan-rhel80-clang-static-4.4-single
     run_on: rhel80-large
-    tags: [sanitizers, ubsan, rhel80, clang, static, "4.2", single]
+    tags: [sanitizers, ubsan, rhel80, clang, static, "4.4", single]
     commands:
       - command: expansions.update
         params:
@@ -17400,7 +16748,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
       - func: compile
         vars:
@@ -17821,9 +17169,9 @@ tasks:
           generator: Visual Studio 15 2017
           platform: x64
       - func: uninstall-check
-  - name: valgrind-rhel80-shared-4.2-replica
+  - name: valgrind-rhel80-shared-4.4-replica
     run_on: rhel80-large
-    tags: [valgrind, rhel80, shared, "4.2", replica]
+    tags: [valgrind, rhel80, shared, "4.4", replica]
     commands:
       - command: expansions.update
         params:
@@ -17833,7 +17181,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: replica_set
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
         vars:
           SKIP_INSTALL_LIBMONGOCRYPT: 1
@@ -17850,9 +17198,9 @@ tasks:
           disable_slow_tests: 1
           use_mongocryptd: true
       - func: csfle-teardown
-  - name: valgrind-rhel80-shared-4.2-sharded
+  - name: valgrind-rhel80-shared-4.4-sharded
     run_on: rhel80-large
-    tags: [valgrind, rhel80, shared, "4.2", sharded]
+    tags: [valgrind, rhel80, shared, "4.4", sharded]
     commands:
       - command: expansions.update
         params:
@@ -17862,7 +17210,7 @@ tasks:
       - func: start_mongod
         vars:
           TOPOLOGY: sharded_cluster
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
         vars:
           SKIP_INSTALL_LIBMONGOCRYPT: 1
@@ -17879,9 +17227,9 @@ tasks:
           disable_slow_tests: 1
           use_mongocryptd: true
       - func: csfle-teardown
-  - name: valgrind-rhel80-shared-4.2-single
+  - name: valgrind-rhel80-shared-4.4-single
     run_on: rhel80-large
-    tags: [valgrind, rhel80, shared, "4.2", single]
+    tags: [valgrind, rhel80, shared, "4.4", single]
     commands:
       - command: expansions.update
         params:
@@ -17890,7 +17238,7 @@ tasks:
       - func: setup
       - func: start_mongod
         vars:
-          mongodb_version: "4.2"
+          mongodb_version: "4.4"
       - func: install_c_driver
         vars:
           SKIP_INSTALL_LIBMONGOCRYPT: 1

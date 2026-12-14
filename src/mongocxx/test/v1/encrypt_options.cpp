@@ -149,9 +149,6 @@ TEST_CASE("query_type", "[mongocxx][v1][encrypt_options]") {
     auto const v = GENERATE(values({
         T::k_equality,
         T::k_range,
-        T::k_prefixPreview,
-        T::k_suffixPreview,
-        T::k_substringPreview,
         T::k_prefix,
         T::k_suffix,
         T::k_substring,

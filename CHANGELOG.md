@@ -27,7 +27,9 @@ Changes prior to 3.9.0 are documented as [release notes on GitHub](https://githu
 
 ### Changed
 
-- Bump the minimum required C Driver version to [2.5.10](https://github.com/mongodb/mongo-c-driver/releases/tag/2.5.10).
+- Bump the minimum required C Driver version to [2.6.1](https://github.com/mongodb/mongo-c-driver/releases/tag/2.6.1).
+  - This raises the required version of libmongocrypt from 1.20.0 to 1.21.0 to support In-Use Encryption.
+    - The `prefixPreview`, `suffixPreview`, and `substringPreview` query types are no longer supported by In-Use Encryption and now return an error. Use the `prefix`, `suffix`, and `substring` query types instead.
 
 ### Fixed
 
