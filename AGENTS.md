@@ -156,3 +156,17 @@ See `etc/coding_guidelines.md` for detailed rules on:
 - Include ordering (IWYU)
 - Exception specification (`noexcept` policy)
 - Parameter passing and declaration order
+
+
+## Contributing
+
+Follow the [Code Contribution Policy](CONTRIBUTING.md#code-contribution-policy)
+when helping with contributions:
+
+- Keep each pull request focused on one problem. Explain what is going wrong,
+  who it affects, and why it matters now before describing the solution.
+- Tell the contributor what you helped with so they can disclose meaningful LLM
+  use in the pull request.
+- The contributor must review their changes before posting and after each update,
+  explain the implementation in their own words, and stay engaged through merge.
+  Do not write or post replies to maintainer questions on their behalf.

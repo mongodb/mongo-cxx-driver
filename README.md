@@ -49,6 +49,10 @@ MongoDB server version compatibility per driver version is documented in the [Mo
 
 See our [JIRA project](https://jira.mongodb.com/browse/CXX).
 
+## Contributing
+
+Before opening a pull request, read the [Code Contribution Policy](CONTRIBUTING.md#code-contribution-policy).
+
 ## Resources
 
 * [MongoDB C++ Driver Installation](https://www.mongodb.com/docs/languages/cpp/cpp-driver/current/installation/)
