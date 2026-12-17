@@ -58,6 +58,16 @@ This policy is intended to uphold a continued understanding of our software to g
   * If the change results in a large pull request without prior consultation with maintainers of the repository.
   * Lack of human engagement during review.
 
+## Bug Reports and Feature Requests
+
+Please [create a Jira ticket](https://jira.mongodb.org/browse/CXX).
+
+## Security Vulnerabilities
+
+Please [submit a private vulnerability report](https://www.mongodb.com/docs/manual/tutorial/create-a-vulnerability-report/).
+
+Do not create a Jira ticket or submit a pull request.
+
 ## Commit Messages
 
 Prefix the PR title with the relevant JIRA ticket number when applicable. When multiple JIRA tickets are related, they may be suffixed to the title or mentioned within the commit message instead.
