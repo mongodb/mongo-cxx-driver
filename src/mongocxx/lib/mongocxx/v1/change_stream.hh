@@ -53,6 +53,7 @@ class change_stream::options::internal {
     static bsoncxx::v1::stdx::optional<bsoncxx::v1::types::value> const& comment(options const& self);
     static bsoncxx::v1::stdx::optional<std::string> const& full_document(options const& self);
     static bsoncxx::v1::stdx::optional<std::string> const& full_document_before_change(options const& self);
+    static bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> const& query_settings(options const& self);
     static bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> const& resume_after(options const& self);
     static bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> const& start_after(options const& self);
 
@@ -60,6 +61,7 @@ class change_stream::options::internal {
     static bsoncxx::v1::stdx::optional<bsoncxx::v1::types::value>& comment(options& self);
     static bsoncxx::v1::stdx::optional<std::string>& full_document(options& self);
     static bsoncxx::v1::stdx::optional<std::string>& full_document_before_change(options& self);
+    static bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value>& query_settings(options& self);
     static bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value>& resume_after(options& self);
     static bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value>& start_after(options& self);
 

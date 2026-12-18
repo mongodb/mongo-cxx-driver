@@ -965,6 +965,10 @@ create_change_stream(entity::map& map, client_session* session, std::string cons
         options.comment(comment.get_value());
     }
 
+    if (auto const query_settings = args["querySettings"]) {
+        options.query_settings(query_settings.get_document().value);
+    }
+
     if (auto const full_document = args["fullDocument"]) {
         options.full_document(full_document.get_string().value);
     }

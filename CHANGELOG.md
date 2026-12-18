@@ -24,6 +24,8 @@ Changes prior to 3.9.0 are documented as [release notes on GitHub](https://githu
     and all-component maximum levels, maximum document length, and environment
     overrides, applied per-client and per-pool via
     `structured_logging_opts()`.
+- Add `query_settings` ("querySettings") option to `mongocxx::v1::change_stream::options` and
+  `mongocxx::v_noabi::options::change_stream`. Requires MongoDB server version 9.0 or newer.
 
 ### Changed
 

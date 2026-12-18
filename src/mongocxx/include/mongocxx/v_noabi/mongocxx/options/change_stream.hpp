@@ -89,6 +89,10 @@ class change_stream {
             ret.collation(bsoncxx::v1::document::value{to_v1(_collation->view())});
         }
 
+        if (_query_settings) {
+            ret.query_settings(bsoncxx::v1::document::value{to_v1(_query_settings->view())});
+        }
+
         if (_resume_after) {
             ret.resume_after(bsoncxx::v1::document::value{to_v1(_resume_after->view())});
         }
@@ -323,6 +327,34 @@ class change_stream {
     }
 
     ///
+    /// Sets the query settings for this operation.
+    ///
+    /// @param query_settings
+    ///   The new query settings.
+    ///
+    /// @return
+    ///   A reference to the object on which this member function is being called. This facilitates
+    ///   method chaining.
+    ///
+    /// @note Requires MongoDB server version 9.0 or newer.
+    ///
+    ///
+    change_stream& query_settings(bsoncxx::v_noabi::document::view_or_value query_settings) {
+        _query_settings = std::move(query_settings);
+        return *this;
+    }
+
+    ///
+    /// Retrieves the current query settings for this operation.
+    ///
+    /// @return
+    ///   The current query settings.
+    ///
+    bsoncxx::v_noabi::stdx::optional<bsoncxx::v_noabi::document::view_or_value> const& query_settings() const {
+        return _query_settings;
+    }
+
+    ///
     /// Sets the maximum amount of time for for the server to wait on new documents to satisfy a
     /// change stream query.
     ///
@@ -385,6 +417,7 @@ class change_stream {
     bsoncxx::v_noabi::stdx::optional<std::int32_t> _batch_size;
     bsoncxx::v_noabi::stdx::optional<bsoncxx::v_noabi::types::bson_value::view_or_value> _comment;
     bsoncxx::v_noabi::stdx::optional<bsoncxx::v_noabi::document::view_or_value> _collation;
+    bsoncxx::v_noabi::stdx::optional<bsoncxx::v_noabi::document::view_or_value> _query_settings;
     bsoncxx::v_noabi::stdx::optional<bsoncxx::v_noabi::document::view_or_value> _resume_after;
     bsoncxx::v_noabi::stdx::optional<bsoncxx::v_noabi::document::view_or_value> _start_after;
     bsoncxx::v_noabi::stdx::optional<std::chrono::milliseconds> _max_await_time;

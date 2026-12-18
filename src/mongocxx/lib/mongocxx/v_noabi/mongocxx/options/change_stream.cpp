@@ -47,6 +47,12 @@ change_stream::change_stream(v1::change_stream::options opts)
           }
           return {};
       }()},
+      _query_settings{[&]() -> decltype(_query_settings) {
+          if (auto& opt = v1::change_stream::options::internal::query_settings(opts)) {
+              return bsoncxx::v_noabi::from_v1(std::move(*opt));
+          }
+          return {};
+      }()},
       _resume_after{[&]() -> decltype(_resume_after) {
           if (auto& opt = v1::change_stream::options::internal::resume_after(opts)) {
               return bsoncxx::v_noabi::from_v1(std::move(*opt));
@@ -94,6 +100,7 @@ bsoncxx::v_noabi::document::value change_stream::internal::to_document(change_st
     append_if(out, "batchSize", self._batch_size);
     append_if(out, "collation", self._collation);
     append_if(out, "comment", self._comment);
+    append_if(out, "querySettings", self._query_settings);
     append_if(out, "startAtOperationTime", self._start_at_operation_time);
 
     if (auto const& opt = self._max_await_time) {
