@@ -2021,6 +2021,10 @@ TEST_CASE("watch", "[mongocxx][v1][client]") {
             test_watch_opts_type(mocks, watch, &v1::change_stream::options::comment, "comment", stream_id);
         }
 
+        SECTION("query_settings") {
+            test_watch_opts_doc(mocks, watch, &v1::change_stream::options::query_settings, "querySettings", stream_id);
+        }
+
         SECTION("start_at_operation_time") {
             test_watch_opts_timestamp(
                 mocks, watch, &v1::change_stream::options::start_at_operation_time, "startAtOperationTime", stream_id);

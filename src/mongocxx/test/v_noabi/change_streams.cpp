@@ -319,6 +319,7 @@ TEST_CASE("Mock streams and error-handling", "[change_stream]") {
         bool client_watch_called = true;
         bsoncxx::document::value collation = make_document(kvp("locale", "en"));
         std::string full_document = "updateLookup";
+        bsoncxx::document::value query_settings = make_document(kvp("queryFramework", "classic"));
         bsoncxx::document::value resume_after = make_document(kvp("resume", "token"));
         mongocxx::pipeline cs_pipeline;
         cs_pipeline.match(make_document(kvp("x", 1)));
@@ -329,6 +330,7 @@ TEST_CASE("Mock streams and error-handling", "[change_stream]") {
         cs_opts.max_await_time(max_await_time_ms);
         cs_opts.collation(collation.view());
         cs_opts.full_document(full_document);
+        cs_opts.query_settings(query_settings.view());
         cs_opts.resume_after(resume_after.view());
 
         auto check_pipeline_and_opts = [&](bson_t const* passed_pipeline, bson_t const* passed_opts) {
@@ -341,6 +343,7 @@ TEST_CASE("Mock streams and error-handling", "[change_stream]") {
             REQUIRE(opts["maxAwaitTimeMS"].get_int64() == 4);
             REQUIRE(opts["collation"].get_document().view() == collation);
             REQUIRE(opts["fullDocument"].get_string().value == bsoncxx::stdx::string_view{full_document});
+            REQUIRE(opts["querySettings"].get_document().view() == query_settings);
             REQUIRE(opts["resumeAfter"].get_document().view() == resume_after);
         };
 

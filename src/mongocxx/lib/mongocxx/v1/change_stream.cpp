@@ -214,6 +214,7 @@ class change_stream::options::impl {
     bsoncxx::v1::stdx::optional<std::string> _full_document;
     bsoncxx::v1::stdx::optional<std::string> _full_document_before_change;
     bsoncxx::v1::stdx::optional<std::chrono::milliseconds> _max_await_time;
+    bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> _query_settings;
     bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> _resume_after;
     bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> _start_after;
     bsoncxx::v1::stdx::optional<bsoncxx::v1::types::b_timestamp> _start_at_operation_time;
@@ -322,6 +323,15 @@ bsoncxx::v1::stdx::optional<std::chrono::milliseconds> change_stream::options::m
     return impl::with(this)->_max_await_time;
 }
 
+change_stream::options& change_stream::options::query_settings(bsoncxx::v1::document::value v) {
+    impl::with(this)->_query_settings = std::move(v);
+    return *this;
+}
+
+bsoncxx::v1::stdx::optional<bsoncxx::v1::document::view> change_stream::options::query_settings() const {
+    return impl::with(this)->_query_settings;
+}
+
 change_stream::options& change_stream::options::resume_after(bsoncxx::v1::document::value v) {
     impl::with(this)->_resume_after = std::move(v);
     return *this;
@@ -387,6 +397,11 @@ bsoncxx::v1::stdx::optional<std::string> const& change_stream::options::internal
     return impl::with(self)._full_document_before_change;
 }
 
+bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> const& change_stream::options::internal::query_settings(
+    options const& self) {
+    return impl::with(self)._query_settings;
+}
+
 bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> const& change_stream::options::internal::resume_after(
     options const& self) {
     return impl::with(self)._resume_after;
@@ -411,6 +426,11 @@ bsoncxx::v1::stdx::optional<std::string>& change_stream::options::internal::full
 
 bsoncxx::v1::stdx::optional<std::string>& change_stream::options::internal::full_document_before_change(options& self) {
     return impl::with(self)._full_document_before_change;
+}
+
+bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value>& change_stream::options::internal::query_settings(
+    options& self) {
+    return impl::with(self)._query_settings;
 }
 
 bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value>& change_stream::options::internal::resume_after(
@@ -458,6 +478,10 @@ bsoncxx::v1::document::value change_stream::options::internal::to_document(v1::c
         }
 
         bson += v;
+    }
+
+    if (auto const& opt = v1::change_stream::options::internal::query_settings(opts)) {
+        bson += scoped_bson{BCON_NEW("querySettings", BCON_DOCUMENT(scoped_bson_view{*opt}.bson()))};
     }
 
     if (auto const opt = opts.start_at_operation_time()) {

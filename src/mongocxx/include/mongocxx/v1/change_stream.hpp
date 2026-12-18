@@ -163,6 +163,7 @@ class change_stream {
 /// - full_document ("fullDocument")
 /// - full_document_before_change ("fullDocumentBeforeChange")
 /// - max_await_time ("maxAwaitTimeMS")
+/// - query_settings ("querySettings")
 /// - resume_after ("resumeAfter")
 /// - start_after ("startAfter")
 /// - start_at_operation_time ("startAtOperationTime")
@@ -274,6 +275,18 @@ class change_stream::options {
     /// Return the current "maxAwaitTimeMS" option.
     ///
     MONGOCXX_ABI_EXPORT_CDECL(bsoncxx::v1::stdx::optional<std::chrono::milliseconds>) max_await_time() const;
+
+    ///
+    /// Set the "querySettings" option.
+    ///
+    /// @note Requires MongoDB server version 9.0 or newer.
+    ///
+    MONGOCXX_ABI_EXPORT_CDECL(options&) query_settings(bsoncxx::v1::document::value v);
+
+    ///
+    /// Return the current "querySettings" option.
+    ///
+    MONGOCXX_ABI_EXPORT_CDECL(bsoncxx::v1::stdx::optional<bsoncxx::v1::document::view>) query_settings() const;
 
     ///
     /// Set the "resumeAfter" option.

@@ -47,6 +47,7 @@ TEST_CASE("v1", "[mongocxx][v_noabi][options][change_streams]") {
     bsoncxx::v1::stdx::optional<std::int32_t> batch_size;
     bsoncxx::v1::stdx::optional<bsoncxx::v1::types::value> comment;
     bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> collation;
+    bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> query_settings;
     bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> resume_after;
     bsoncxx::v1::stdx::optional<bsoncxx::v1::document::value> start_after;
     bsoncxx::v1::stdx::optional<std::chrono::milliseconds> max_await_time;
@@ -58,6 +59,7 @@ TEST_CASE("v1", "[mongocxx][v_noabi][options][change_streams]") {
         batch_size.emplace();
         comment.emplace();
         collation.emplace();
+        query_settings.emplace();
         resume_after.emplace();
         start_after.emplace();
         max_await_time.emplace();
@@ -76,6 +78,7 @@ TEST_CASE("v1", "[mongocxx][v_noabi][options][change_streams]") {
             from.batch_size(*batch_size);
             from.comment(*comment);
             from.collation(*collation);
+            from.query_settings(*query_settings);
             from.resume_after(*resume_after);
             from.start_after(*start_after);
             from.max_await_time(*max_await_time);
@@ -90,6 +93,7 @@ TEST_CASE("v1", "[mongocxx][v_noabi][options][change_streams]") {
             CHECK(to.batch_size() == *batch_size);
             CHECK(to.comment().value() == *comment);
             CHECK(to.collation().value() == collation->view());
+            CHECK(to.query_settings().value() == query_settings->view());
             CHECK(to.resume_after() == resume_after->view());
             CHECK(to.start_after() == start_after->view());
             CHECK(to.max_await_time() == *max_await_time);
@@ -100,6 +104,7 @@ TEST_CASE("v1", "[mongocxx][v_noabi][options][change_streams]") {
             CHECK_FALSE(to.batch_size().has_value());
             CHECK_FALSE(to.comment().has_value());
             CHECK_FALSE(to.collation().has_value());
+            CHECK_FALSE(to.query_settings().has_value());
             CHECK_FALSE(to.resume_after().has_value());
             CHECK_FALSE(to.start_after().has_value());
             CHECK_FALSE(to.max_await_time().has_value());
@@ -116,6 +121,7 @@ TEST_CASE("v1", "[mongocxx][v_noabi][options][change_streams]") {
             from.batch_size(*batch_size);
             from.comment(from_v1(comment->view()));
             from.collation(from_v1(collation->view()));
+            from.query_settings(from_v1(query_settings->view()));
             from.resume_after(from_v1(resume_after->view()));
             from.start_after(from_v1(start_after->view()));
             from.max_await_time(*max_await_time);
@@ -130,6 +136,7 @@ TEST_CASE("v1", "[mongocxx][v_noabi][options][change_streams]") {
             CHECK(to.batch_size() == *batch_size);
             CHECK(to.comment().value() == *comment);
             CHECK(to.collation().value() == collation->view());
+            CHECK(to.query_settings().value() == query_settings->view());
             CHECK(to.resume_after() == resume_after->view());
             CHECK(to.start_after() == start_after->view());
             CHECK(to.max_await_time() == *max_await_time);
@@ -140,6 +147,7 @@ TEST_CASE("v1", "[mongocxx][v_noabi][options][change_streams]") {
             CHECK_FALSE(to.batch_size().has_value());
             CHECK_FALSE(to.comment().has_value());
             CHECK_FALSE(to.collation().has_value());
+            CHECK_FALSE(to.query_settings().has_value());
             CHECK_FALSE(to.resume_after().has_value());
             CHECK_FALSE(to.start_after().has_value());
             CHECK_FALSE(to.max_await_time().has_value());
