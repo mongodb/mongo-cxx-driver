@@ -49,7 +49,9 @@ namespace mongocxx {
 namespace v_noabi {
 
 ///
-/// Supports MongoDB Client-Side Field Level Encryption operations.
+/// Supports MongoDB In-Use Encryption operations.
+///
+/// Provides interfaces to support both Queryable Encryption and Client-Side Field Level Encryption (CSFLE).
 ///
 class client_encryption {
    private:

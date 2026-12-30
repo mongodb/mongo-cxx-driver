@@ -113,7 +113,7 @@ class client_encryption {
     }
 
     ///
-    /// Sets the KMS providers to use for client side encryption.
+    /// Sets the KMS providers to use for In-Use Encryption.
     ///
     /// Multiple KMS providers may be specified. KMS providers are specified as a string of the form
     /// `<KMS-provider-type>` or `<KMS-provider-type>:<KMS-provider-name>`. The supported KMS provider types are `aws`,
@@ -228,7 +228,7 @@ class client_encryption {
     }
 
     ///
-    /// Sets the TLS options to use for client side encryption with a given KMS provider.
+    /// Sets the TLS options to use for In-Use Encryption with a given KMS provider.
     ///
     /// Multiple KMS providers may be specified. Supported KMS providers are "aws", "azure", "gcp",
     /// and "kmip". The map value has the same form for all supported providers:
