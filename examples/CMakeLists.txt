@@ -139,7 +139,7 @@ foreach(source ${mongocxx_examples_sources})
         list(APPEND extra_libs Threads::Threads)
     endif()
 
-    # Don't run the CSFLE examples as part of the suite; needs mongocryptd running.
+    # Don't run the In-Use Encryption examples as part of the suite; needs mongocryptd running.
     if (${source} MATCHES "encryption")
         set(add_to_run_examples OFF)
     endif()
