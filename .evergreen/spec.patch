@@ -8,7 +8,7 @@
 +
  Name:           mongo-cxx-driver
 -Version:        3.6.5
-+Version:        4.1.0
++Version:        4.7.0
  Release:        1%{?dist}
  Summary:        A C++ Driver for MongoDB
  License:        ASL 2.0
@@ -26,8 +26,8 @@
  BuildRequires:  cyrus-sasl-devel
 -BuildRequires:  libbson-devel
 -BuildRequires:  mongo-c-driver-devel
-+BuildRequires:  libbson-devel >= 1.30.0
-+BuildRequires:  mongo-c-driver-devel >= 1.30.0
++BuildRequires:  libbson-devel >= 2.6.1
++BuildRequires:  mongo-c-driver-devel >= 2.6.1
  BuildRequires:  snappy-devel
  BuildRequires:  gcc-c++
  BuildRequires:  libzstd-devel
@@ -45,7 +45,7 @@
  %cmake \
      -DCMAKE_BUILD_TYPE=Release \
 -    -DBSONCXX_POLY_USE_BOOST=1 \
-+    -DBUILD_VERSION=4.1.0 \
++    -DBUILD_VERSION=%{version} \
 +    -DENABLE_UNINSTALL=OFF \
      .
  
